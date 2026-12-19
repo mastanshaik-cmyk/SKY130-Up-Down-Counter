@@ -19,10 +19,14 @@
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
   "CLOCK_PERIOD": 20,
 
-  "//": "Limit the number of loads per driver and leave parasitic headroom before detailed routing.",
-  "MAX_FANOUT_CONSTRAINT": 5,
-  "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
-  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 65,
+  "//": "Keep intentional delay cells out of the data buffers. Use regular drivers for signal distribution.",
+  "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__clkdlybuf*",
+    "sky130_fd_sc_hd__dlygate*",
+    "sky130_fd_sc_hd__dlymetal*"
+  ],
+  "MAX_FANOUT_CONSTRAINT": 8,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
 
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,

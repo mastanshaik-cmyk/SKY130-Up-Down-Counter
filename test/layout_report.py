@@ -45,8 +45,15 @@ def inspect_layout(path):
            f"{box.height() * layout.dbu:.3f}")
     yield f"GDS database unit (um): {layout.dbu}"
     counts = Counter()
+    placed = []
     for inst in top.each_inst():
-        counts[layout.cell(inst.cell_index).name] += len(inst)
+        master = layout.cell(inst.cell_index).name
+        counts[master] += len(inst)
+        if any(tag in master for tag in ("__fill_", "__decap_", "__tap")):
+            continue
+        b = inst.bbox()
+        coords = (b.left, b.bottom, b.right, b.top)
+        placed.append((master, *(round(c * layout.dbu, 3) for c in coords)))
     yield f"Direct GDS instances including physical-only cells: {sum(counts.values())}"
     yield f"Unique directly instantiated masters: {len(counts)}"
     for suffix in ("__inv_1", "__inv_2", "__nand2_1", "__nand2_2",
@@ -58,6 +65,10 @@ def inspect_layout(path):
     yield "Instance inventory (includes fillers and taps)"
     for name, count in counts.most_common():
         yield f"{name} {count}"
+    yield "Placed cell boxes in um, excluding filler, decap and tap cells"
+    yield "master,left,bottom,right,top"
+    for row in sorted(placed):
+        yield ",".join(map(str, row))
 
 
 def main():
