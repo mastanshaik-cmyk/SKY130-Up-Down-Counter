@@ -1,42 +1,71 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# 8-bit loadable up/down counter
 
-# Tiny Tapeout Verilog Project Template
+[![RTL tests](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml) [![Datasheet](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml) [![GDS and gate-level tests](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml)
 
-- [Read the documentation for project](docs/info.md)
+**RTL to GDS · SkyWater SKY130 · Tiny Tapeout 1×1 · Shaik Mastan**
 
-## What is Tiny Tapeout?
+Load 254, count up twice, then pause. The counter shows **254 → 255 → 0 → 0**. The last two counts look the same, but only the first zero signals a rollover. This design provides a one-cycle **WRAP** output alongside a **ZERO** indicator so other logic can tell those cases apart.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+[Week 1 notes](docs/week1.md) · [Datasheet](docs/info.md) · [Verilog](src/project.v) · [cocotb tests](test/test.py) · [3D layout](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/)
 
-To learn more and get started, visit https://tinytapeout.com.
+![Expected waveform showing increment, pause and decrement across zero](docs/counter-timing.svg)
 
-## Set up your Verilog project
+## Data path
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+```mermaid
+flowchart LR
+    D["8-bit load data"] --> M{"Select next count"}
+    A["Add or subtract 1"] --> M
+    M --> Q["8-bit register"]
+    Q --> A
+    Q --> M
+    Q --> O["COUNT and ZERO"]
+    Q --> W["Boundary check"]
+    W --> F["WRAP register"]
+```
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+At each rising clock edge, reset has first priority. When selected, the counter can load a byte, step up or down, or hold. The [control table](docs/week1.md#what-happens-at-a-rising-edge) gives the exact priority and the expected result for each case.
 
-## Enable GitHub actions to build the results page
+| Pins | Role |
+| --- | --- |
+| `ui_in[7:0]` | Parallel load data |
+| `uo_out[7:0]` | Current count |
+| `uio[0]`, `uio[1]`, `uio[2]` | RUN, LOAD, DOWN |
+| `uio[5:3]` | Unused inputs |
+| `uio[6]`, `uio[7]` | ZERO, WRAP |
+| `clk`, `rst_n`, `ena` | Rising-edge clock, synchronous active-low reset, project enable |
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+## Verify the design
 
-## Resources
+The five tests check reset timing, competing controls, flag duration, every up/down transition and a repeatable mixed sequence. They use the same external pins for RTL and gate-level simulation.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+For a local RTL run with Python 3.11, Icarus Verilog and GNU Make, start in the repository root.
 
-## What next?
+```sh
+python -m pip install -r test/requirements.txt
+cd test
+make -B
+python -m cocotb_tools.check_results results.xml
+```
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+See [the test guide](test/README.md) to inspect a waveform or run the gate-level netlist.
+
+## Find the build results
+
+Open [Actions](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions) and choose runs for the same commit.
+
+| Workflow | Evidence |
+| --- | --- |
+| [test](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml) | Icarus RTL simulation, cocotb summary, waveform and XML |
+| [docs](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml) | Tiny Tapeout metadata checks and generated datasheet |
+| [gds](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml) | LibreLane layout, precheck, gate-level simulation and viewer deployment |
+
+The [layout viewer](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/) becomes available after GitHub Pages deployment. Use the **gds** job summary and artifacts for the physical design reports.
+
+## Project details
+
+- Top module — `tt_um_mastanshaik_cmyk_counter`
+- Nominal demonstration clock — 1 MHz
+- Implementation target — 20 ns clock period in [the template configuration](src/config.json)
+- Starting point — [Tiny Tapeout SKY130 Verilog template](https://github.com/TinyTapeout/ttsky-verilog-template)
+- License — [Apache 2.0](LICENSE)

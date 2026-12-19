@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="408" viewBox="0 0 1020 408" role="img" aria-labelledby="chartTitle chartDescription">
+  <title id="chartTitle">Expected counter timing across seven rising edges</title>
+  <desc id="chartDescription">After reset, load 254 and count up twice. The count wraps to zero on edge four. Pause on edge five, then count down through 255 and 254. WRAP is high after edges four and six. ZERO remains high after edges four and five.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#182f46}
+    .row{font:600 15px 'Courier New',monospace}
+    .value{font:bold 18px 'Courier New',monospace}
+    .label{font-size:15px;font-weight:600}
+    .muted{font-size:14px;fill:#506880}
+    .wire{fill:none;stroke-width:2.8;stroke-linejoin:round}
+  </style>
+  <rect width="1020" height="408" rx="14" fill="#f7f9fc"/>
+  <text x="24" y="33" font-size="21" font-weight="700">Expected timing</text>
+  <text x="994" y="32" text-anchor="end" class="muted">One operation per rising edge · ena = 1</text>
+  <rect x="500" y="54" width="120" height="300" rx="5" fill="#d9f3ed"/>
+  <rect x="740" y="54" width="120" height="300" rx="5" fill="#d9f3ed"/>
+  <path d="M140 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="200" y="78" text-anchor="middle" class="label">1 · Reset</text>
+  <path d="M260 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="320" y="78" text-anchor="middle" class="label">2 · Load 254</text>
+  <path d="M380 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="440" y="78" text-anchor="middle" class="label">3 · Up</text>
+  <path d="M500 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="560" y="78" text-anchor="middle" class="label">4 · Up</text>
+  <path d="M620 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="680" y="78" text-anchor="middle" class="label">5 · Hold</text>
+  <path d="M740 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="800" y="78" text-anchor="middle" class="label">6 · Down</text>
+  <path d="M860 93 V354" stroke="#a8bbc8" stroke-dasharray="4 5"/>
+  <text x="920" y="78" text-anchor="middle" class="label">7 · Down</text>
+  <text x="24" y="124" class="row">clk</text>
+  <text x="24" y="179" class="row">rst_n</text>
+  <text x="24" y="233" class="row">COUNT</text>
+  <text x="24" y="287" class="row">ZERO</text>
+  <text x="24" y="340" class="row">WRAP</text>
+  <path class="wire" stroke="#526e87" d="M120 131 H140 v-24 h60 v24 H260 v-24 h60 v24 H380 v-24 h60 v24 H500 v-24 h60 v24 H620 v-24 h60 v24 H740 v-24 h60 v24 H860 v-24 h60 v24 H980"/>
+  <path class="wire" stroke="#526e87" d="M120 186 H200 V162 H980"/>
+  <path d="M140 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="200" y="234" text-anchor="middle" class="value">0</text>
+  <path d="M260 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="320" y="234" text-anchor="middle" class="value">254</text>
+  <path d="M380 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="440" y="234" text-anchor="middle" class="value">255</text>
+  <path d="M500 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="560" y="234" text-anchor="middle" class="value">0</text>
+  <path d="M620 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="680" y="234" text-anchor="middle" class="value">0</text>
+  <path d="M740 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="800" y="234" text-anchor="middle" class="value">255</text>
+  <path d="M860 228 l8 -18 h104 l8 18 -8 18 h-104 Z" stroke="#285d91" stroke-width="2" fill="#e2eef9"/>
+  <text x="920" y="234" text-anchor="middle" class="value">254</text>
+  <path class="wire" d="M140 270 H260 V294 H380 V294 H500 V270 H620 V270 H740 V294 H860 V294 H980" stroke="#285d91"/>
+  <path class="wire" d="M140 347 H260 V347 H380 V347 H500 V323 H620 V347 H740 V323 H860 V347 H980" stroke="#007664"/>
+  <text x="24" y="386" class="muted">Highlighted cycles mark a wrap. Values show the settled state after each edge. Timing is illustrative.</text>
+</svg>
