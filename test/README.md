@@ -38,3 +38,17 @@ python -m cocotb_tools.check_results results.xml
 ```
 
 The gate-level run checks logical behaviour with the cell models. Use the timing reports from the physical design flow for setup and hold analysis.
+
+## Read the measured output
+
+The `wrap_and_zero` test samples seven edges and writes `output/counter-trace.csv`. Search the RTL and gate-level logs for `TRACE edge=` to see the readings without downloading the waveform. The clock is 1 MHz. The time column records the sample time within the simulation, including earlier tests.
+
+The gate job also runs [layout_report.py](layout_report.py) on the GDS from the same build. The report shows the top bounding box, instance counts, a sample cell and selected final LibreLane metrics. It includes physical-only cells in the instance inventory. Yosys reports the logic separately before placement.
+
+To repeat the layout inspection from the test directory, extract the `tt_submission` artifact and give the script the directory containing the GDS and `stats` folder.
+
+```sh
+python layout_report.py ../tt_submission
+```
+
+Open `output/layout-report.txt` or the job log. The script uses KLayout to intersect the [SKY130 diffusion and polysilicon layers](https://skywater-pdk.readthedocs.io/en/main/rules/layers.html) and separates the resulting gate regions by n-well membership. The reported coordinates are local to the selected standard cell. Use the flow's LVS result for electrical connectivity.

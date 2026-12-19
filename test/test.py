@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Port-level tests for tt_um_mastanshaik_cmyk_counter in RTL and gate simulations."""
 
+import csv
+from pathlib import Path
 import random
 
 import cocotb
 from cocotb.clock import Clock
+from cocotb.utils import get_sim_time
 from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
 
 
@@ -94,18 +97,38 @@ async def control_priority(dut):
 async def wrap_and_zero(dut):
     """Distinguish reaching zero, passing a boundary and loading zero."""
     await start(dut)
-    await step(dut, LOAD, 254)
-    check_pins(dut, 254)
-    await step(dut, RUN)
-    check_pins(dut, 255)
-    await step(dut, RUN)
-    check_pins(dut, 0, wrapped=True)
-    await step(dut, 0)
-    check_pins(dut, 0)
-    await step(dut, RUN | DOWN)
-    check_pins(dut, 255, wrapped=True)
-    await step(dut, RUN | DOWN)
-    check_pins(dut, 254)
+    # These rows drive the same seven edges as docs/week1.md.
+    # The CSV and simulator log are sampled from the pins, not the predictions.
+    sequence = [
+        # operation, control, data, rst_n, expected count, expected wrap
+        ("reset", 0, 0, 0, 0, False),
+        ("load", LOAD, 254, 1, 254, False),
+        ("up", RUN, 0, 1, 255, False),
+        ("up", RUN, 0, 1, 0, True),
+        ("hold", 0, 0, 1, 0, False),
+        ("down", RUN | DOWN, 0, 1, 255, True),
+        ("down", RUN | DOWN, 0, 1, 254, False),
+    ]
+    output = Path("output")
+    output.mkdir(exist_ok=True)
+    with (output / "counter-trace.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["edge", "time_ns", "operation", "rst_n", "ui_in",
+                         "uio_in", "count", "zero", "wrap", "uio_oe"])
+        for edge, row in enumerate(sequence, 1):
+            label, ctrl, data, rst_n, expected, crossed = row
+            await step(dut, ctrl, data, rst_n=rst_n)
+            check_pins(dut, expected, wrapped=crossed)
+            count = int(dut.uo_out.value)
+            status = int(dut.uio_out.value)
+            zero, wrap = (status >> 6) & 1, (status >> 7) & 1
+            writer.writerow([edge, get_sim_time(unit="ns"), label,
+                             int(dut.rst_n.value), int(dut.ui_in.value),
+                             int(dut.uio_in.value), count, zero, wrap,
+                             int(dut.uio_oe.value)])
+            dut._log.info("TRACE edge=%d op=%s COUNT=%d ZERO=%d WRAP=%d",
+                          edge, label, count, zero, wrap)
+    # Loading zero and resetting a wrap event are separate corner cases.
     await step(dut, LOAD, 0)
     check_pins(dut, 0)
     await step(dut, RUN | DOWN)

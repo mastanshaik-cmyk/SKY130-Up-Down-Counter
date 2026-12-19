@@ -6,7 +6,7 @@
 
 Load 254, count up twice, then pause. The counter shows **254 → 255 → 0 → 0**. The last two counts look the same, but only the first zero signals a rollover. This design provides a one-cycle **WRAP** output alongside a **ZERO** indicator so other logic can tell those cases apart.
 
-[Week 1 notes](docs/week1.md) · [Datasheet](docs/info.md) · [Verilog](src/project.v) · [cocotb tests](test/test.py) · [3D layout](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/)
+[Measured results](docs/results.md) · [Week 1 notes](docs/week1.md) · [Datasheet](docs/info.md) · [Verilog](src/project.v) · [cocotb tests](test/test.py) · [3D layout](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/)
 
 ![Expected waveform showing increment, pause and decrement across zero](docs/counter-timing.svg)
 
@@ -49,6 +49,12 @@ python -m cocotb_tools.check_results results.xml
 ```
 
 See [the test guide](test/README.md) to inspect a waveform or run the gate-level netlist.
+
+## SKY130 layout
+
+[![Rendered GDS from the most recent Pages deployment](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/gds_render.png)](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/)
+
+[Open the 3D viewer](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/) · [Download the GDS](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/tinytapeout.gds) · [Read the first build results](docs/results.md)
 
 ## Find the build results
 

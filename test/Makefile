@@ -43,3 +43,14 @@ COCOTB_TEST_MODULES = test
 
 # include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim
+
+# In Tiny Tapeout's gate job the matching GDS and timing metrics are already
+# unpacked alongside this directory. Local netlist-only runs still work.
+ifeq ($(GATES),yes)
+ifneq ($(wildcard ../tt_submission/*.gds),)
+.PHONY: layout-report
+all: layout-report
+layout-report:
+	"$(PYTHON_BIN)" layout_report.py ../tt_submission
+endif
+endif
