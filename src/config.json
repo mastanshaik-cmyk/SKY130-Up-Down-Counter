@@ -23,10 +23,16 @@
   "EXTRA_EXCLUDED_CELLS": [
     "sky130_fd_sc_hd__clkdlybuf*",
     "sky130_fd_sc_hd__dlygate*",
-    "sky130_fd_sc_hd__dlymetal*"
+    "sky130_fd_sc_hd__dlymetal*",
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1"
   ],
-  "MAX_FANOUT_CONSTRAINT": 8,
-  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "MAX_FANOUT_CONSTRAINT": 6,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+
+  "//": "Repeat the design repair with global-route parasitics before detailed routing.",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
 
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
