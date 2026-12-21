@@ -52,3 +52,28 @@ python layout_report.py ../tt_submission
 ```
 
 Open `output/layout-report.txt` or the job log. The script uses KLayout to intersect the [SKY130 diffusion and polysilicon layers](https://skywater-pdk.readthedocs.io/en/main/rules/layers.html) and separates the resulting gate regions by n-well membership. The reported coordinates are local to the selected standard cell. Use the flow's LVS result for electrical connectivity.
+
+## Reproduce the timing check
+
+From `test/`, the commands below use only Python's standard library. The first runs the regression tests, including the original failing measurements. The second checks a saved extract from the repaired run.
+
+```sh
+python -m unittest -v test_timing
+python check_timing.py ../docs/evidence/timing-after.csv
+```
+
+To see how a failure is reported, run the following command separately. It should exit with a nonzero status and identify the aggregate count of 11 and both affected slow corners.
+
+```sh
+python check_timing.py ../docs/evidence/timing-before.csv
+```
+
+The CSVs contain the seven checked metrics for the aggregate and each of nine corners. Their keys and values come from the [two workflow logs](../docs/results.md#how-the-slew-warning-was-resolved). The [checker](check_timing.py) requires finite, nonnegative setup and hold slack and zero violations for setup, hold, slew, capacitance and fanout. Missing measurements fail the check.
+
+Both simulation jobs run the regression tests. The **gl_test** job also checks the freshly generated metrics from the current GDS build. To reproduce that step locally, unpack the matching `tt_submission` artifact at the repository root, then run this command from `test/`.
+
+```sh
+python check_timing.py ../tt_submission/stats/metrics.csv
+```
+
+For a new revision, keep the GDS, netlist, metrics and simulations from the same commit. The checked-in extracts document historical runs and never substitute for the current build's timing report.

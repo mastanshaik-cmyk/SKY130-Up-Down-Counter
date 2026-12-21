@@ -77,8 +77,26 @@ The [cocotb suite](../test/test.py) observes only the external ports, so the sam
 - **Python and simulation time.** Calling `await RisingEdge(dut.clk)` suspends the test until the simulator sees the next active edge. An additional timer lets the updated register outputs reach the pins. The test reads the result before the next falling edge.
 - **Git and reproducibility.** A commit records the RTL, tests and metadata together. Pushing that commit starts the configured GitHub workflows. Use the same commit ID to compare the source, RTL waveform and hardened netlist.
 
-## Reading the evidence
+## Week 1 results
 
-Open [GitHub Actions](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions) and choose runs for the same commit. The **test** workflow uploads `results.xml` and `tb.fst`. In a waveform viewer, follow `clk`, `rst_n`, `uio_in`, `uo_out` and `uio_out` near the wrap. The **docs** workflow checks the project details and datasheet. The **gds** workflow builds the physical layout, then runs precheck, gate-level tests and viewer deployment.
+[Design revision 03df58f](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/tree/03df58f91a7e0876bd6435388c2016bf1691ab33) passed all five tests in both simulations. The seven measured samples match the table above. The two consecutive zero counts illustrate why ZERO and WRAP need separate outputs.
 
-The template allocates one 1×1 tile. The 1 MHz reference clock in [info.yaml](../info.yaml) describes operation in the example. The separate 20 ns period in [src/config.json](../src/config.json) is a 50 MHz implementation target. A target alone does not establish the maximum working frequency.
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Icarus RTL and cocotb | 5 passed, 0 failed, 0 skipped | [Test job](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/runs/50517318035/job/155874642727) · [Saved output](evidence/rtl-simulation.txt) |
+| Gate-level simulation | 5 passed, 0 failed, 0 skipped | [Gate job](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/runs/50517317968/job/155875891984) · [Saved output](evidence/gate-simulation.txt) |
+| Pin values | RTL and gate outputs agree on all seven samples | [Measured CSV](evidence/pin-trace.csv) |
+| Metadata and datasheet | Passed | [Docs run](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/runs/50517317993) |
+| LibreLane and Tiny Tapeout precheck | Passed | [GDS run](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/runs/50517317968) · [Timing and layout results](results.md) |
+
+### Layout image
+
+[![Routed SKY130 counter tile from the latest GitHub Pages deployment](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/gds_render.png)](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/)
+
+The image above links to the latest interactive viewer. The [placement map for 03df58f](evidence/placement.svg) highlights the nine flip-flops in the verified design. Eight store the count and the ninth stores WRAP.
+
+### How to verify the result
+
+Open the **test** run and download `test-results` for `results.xml`, `tb.fst` and the sampled CSV. In the waveform, compare `uo_out` and `uio_out` around 21.1 µs and 22.1 µs. The count remains zero while the flag byte changes from `C0` to `40`. Compare the same signals in `gatelevel_test_results` from the matching **gds** run.
+
+The 1 MHz reference clock in [info.yaml](../info.yaml) is the demonstration clock. The 20 ns period in [src/config.json](../src/config.json) specifies a 50 MHz implementation target. Neither value establishes the maximum operating frequency.

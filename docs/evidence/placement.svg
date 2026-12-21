@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 526" width="1220" height="526" role="img" aria-labelledby="t d">
+<title id="t">SKY130 counter cell placement</title>
+<desc id="d">A zoom into the top of the 161 by 111.52 micrometre tile. The nine orange boxes marked D are flip-flops. All 119 active and tie cell extents come from KLayout on commit 03df58f. The overview at top right shows the region within the die.</desc>
+<rect width="1220" height="526" fill="#fff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#152d43">
+<text x="68" y="44" font-weight="bold" font-size="30">Cell placement in the upper part of the tile</text>
+<text x="68" y="77" font-size="19" fill="#486274">KLayout · 119 cell bounds · SKY130 · 03df58f</text>
+<text x="1045" y="48" text-anchor="end" font-weight="bold" font-size="17">Full tile</text>
+<text x="1045" y="72" text-anchor="end" font-size="16">161 × 111.52 µm</text>
+<g transform="translate(1064 15) scale(.68)">
+<rect width="161" height="111.52" fill="#eff4f8" stroke="#91a6b6" stroke-width="2"/>
+<rect x="25" y="0" width="130" height="31.52" fill="#b6d9f3" stroke="#1164a3" stroke-width="2"/>
+</g>
+<rect x="68" y="108" width="1105" height="272" fill="#f3f7fa" stroke="#bfceda"/>
+<g font-size="16" fill="#526a7d">
+<path d="M110.5 108v272" stroke="#d5e0e9"/><text x="110.5" y="404" text-anchor="middle">30</text>
+<path d="M195.5 108v272" stroke="#d5e0e9"/><text x="195.5" y="404" text-anchor="middle">40</text>
+<path d="M280.5 108v272" stroke="#d5e0e9"/><text x="280.5" y="404" text-anchor="middle">50</text>
+<path d="M365.5 108v272" stroke="#d5e0e9"/><text x="365.5" y="404" text-anchor="middle">60</text>
+<path d="M450.5 108v272" stroke="#d5e0e9"/><text x="450.5" y="404" text-anchor="middle">70</text>
+<path d="M535.5 108v272" stroke="#d5e0e9"/><text x="535.5" y="404" text-anchor="middle">80</text>
+<path d="M620.5 108v272" stroke="#d5e0e9"/><text x="620.5" y="404" text-anchor="middle">90</text>
+<path d="M705.5 108v272" stroke="#d5e0e9"/><text x="705.5" y="404" text-anchor="middle">100</text>
+<path d="M790.5 108v272" stroke="#d5e0e9"/><text x="790.5" y="404" text-anchor="middle">110</text>
+<path d="M875.5 108v272" stroke="#d5e0e9"/><text x="875.5" y="404" text-anchor="middle">120</text>
+<path d="M960.5 108v272" stroke="#d5e0e9"/><text x="960.5" y="404" text-anchor="middle">130</text>
+<path d="M1045.5 108v272" stroke="#d5e0e9"/><text x="1045.5" y="404" text-anchor="middle">140</text>
+<path d="M1130.5 108v272" stroke="#d5e0e9"/><text x="1130.5" y="404" text-anchor="middle">150</text>
+<path d="M68 380h1105" stroke="#d5e0e9"/><text x="57" y="385" text-anchor="end">80</text>
+<path d="M68 337.5h1105" stroke="#d5e0e9"/><text x="57" y="342.5" text-anchor="end">85</text>
+<path d="M68 295h1105" stroke="#d5e0e9"/><text x="57" y="300" text-anchor="end">90</text>
+<path d="M68 252.5h1105" stroke="#d5e0e9"/><text x="57" y="257.5" text-anchor="end">95</text>
+<path d="M68 210h1105" stroke="#d5e0e9"/><text x="57" y="215" text-anchor="end">100</text>
+<path d="M68 167.5h1105" stroke="#d5e0e9"/><text x="57" y="172.5" text-anchor="end">105</text>
+<path d="M68 125h1105" stroke="#d5e0e9"/><text x="57" y="130" text-anchor="end">110</text>
+<text x="68" y="433">Position from the lower-left corner of the tile (µm)</text>
+<text x="1173" y="433" text-anchor="end">Filler, decap and tap cells omitted</text>
+</g>
+<g stroke="#fff" stroke-width="1.4">
+<rect x="741.46" y="225.64" width="34.51" height="27.2" fill="#1164a3"><title>a211o_2 · (104.23, 94.96)–(108.29, 98.16) µm</title></rect>
+<rect x="897.86" y="179.4" width="34.51" height="27.2" fill="#1164a3"><title>a21bo_2 · (122.63, 100.4)–(126.69, 103.6) µm</title></rect>
+<rect x="581.14" y="202.52" width="38.42" height="27.2" fill="#1164a3"><title>a21boi_2 · (85.37, 97.68)–(89.89, 100.88) µm</title></rect>
+<rect x="1026.88" y="179.4" width="38.42" height="27.2" fill="#1164a3"><title>a21boi_2 · (137.81, 100.4)–(142.33, 103.6) µm</title></rect>
+<rect x="835.29" y="225.64" width="30.6" height="27.2" fill="#1164a3"><title>a21o_2 · (115.27, 94.96)–(118.87, 98.16) µm</title></rect>
+<rect x="835.29" y="179.4" width="30.6" height="27.2" fill="#1164a3"><title>a21o_2 · (115.27, 100.4)–(118.87, 103.6) µm</title></rect>
+<rect x="944.78" y="156.28" width="30.6" height="27.2" fill="#1164a3"><title>a21o_2 · (128.15, 103.12)–(131.75, 106.32) µm</title></rect>
+<rect x="674.99" y="179.4" width="30.6" height="27.2" fill="#1164a3"><title>a21oi_2 · (96.41, 100.4)–(100.01, 103.6) µm</title></rect>
+<rect x="725.82" y="295" width="30.6" height="27.2" fill="#1164a3"><title>a21oi_2 · (102.39, 86.8)–(105.99, 90) µm</title></rect>
+<rect x="909.59" y="248.76" width="30.6" height="27.2" fill="#1164a3"><title>a21oi_2 · (124.01, 92.24)–(127.61, 95.44) µm</title></rect>
+<rect x="768.83" y="179.4" width="38.42" height="27.2" fill="#1164a3"><title>a221o_2 · (107.45, 100.4)–(111.97, 103.6) µm</title></rect>
+<rect x="936.96" y="248.76" width="38.42" height="27.2" fill="#1164a3"><title>a221o_2 · (127.23, 92.24)–(131.75, 95.44) µm</title></rect>
+<rect x="573.33" y="156.28" width="34.51" height="27.2" fill="#1164a3"><title>a22o_2 · (84.45, 103.12)–(88.51, 106.32) µm</title></rect>
+<rect x="721.91" y="248.76" width="30.6" height="27.2" fill="#1164a3"><title>a31o_2 · (101.93, 92.24)–(105.53, 95.44) µm</title></rect>
+<rect x="757.09" y="248.76" width="30.6" height="27.2" fill="#1164a3"><title>a31o_2 · (106.07, 92.24)–(109.67, 95.44) µm</title></rect>
+<rect x="761" y="271.88" width="30.6" height="27.2" fill="#1164a3"><title>a31o_2 · (106.53, 89.52)–(110.13, 92.72) µm</title></rect>
+<rect x="870.49" y="295" width="30.6" height="27.2" fill="#1164a3"><title>a31o_2 · (119.41, 86.8)–(123.01, 90) µm</title></rect>
+<rect x="878.3" y="225.64" width="30.6" height="27.2" fill="#1164a3"><title>a31o_2 · (120.33, 94.96)–(123.93, 98.16) µm</title></rect>
+<rect x="917.41" y="295" width="30.6" height="27.2" fill="#1164a3"><title>a31o_2 · (124.93, 86.8)–(128.53, 90) µm</title></rect>
+<rect x="538.13" y="248.76" width="26.69" height="27.2" fill="#1164a3"><title>and2_2 · (80.31, 92.24)–(83.45, 95.44) µm</title></rect>
+<rect x="690.63" y="156.28" width="26.69" height="27.2" fill="#1164a3"><title>and2_2 · (98.25, 103.12)–(101.39, 106.32) µm</title></rect>
+<rect x="702.36" y="295" width="26.69" height="27.2" fill="#1164a3"><title>and2_2 · (99.63, 86.8)–(102.77, 90) µm</title></rect>
+<rect x="890.03" y="318.12" width="26.69" height="27.2" fill="#1164a3"><title>and2_2 · (121.71, 84.08)–(124.85, 87.28) µm</title></rect>
+<rect x="979.96" y="295" width="26.69" height="27.2" fill="#1164a3"><title>and2_2 · (132.29, 86.8)–(135.43, 90) µm</title></rect>
+<rect x="987.79" y="202.52" width="26.69" height="27.2" fill="#1164a3"><title>and2_2 · (133.21, 97.68)–(136.35, 100.88) µm</title></rect>
+<rect x="725.82" y="133.16" width="30.6" height="27.2" fill="#1164a3"><title>and2b_2 · (102.39, 105.84)–(105.99, 109.04) µm</title></rect>
+<rect x="557.68" y="202.52" width="26.69" height="27.2" fill="#1164a3"><title>and3_2 · (82.61, 97.68)–(85.75, 100.88) µm</title></rect>
+<rect x="577.23" y="133.16" width="26.69" height="27.2" fill="#1164a3"><title>and3_2 · (84.91, 105.84)–(88.05, 109.04) µm</title></rect>
+<rect x="616.34" y="202.52" width="26.69" height="27.2" fill="#1164a3"><title>and3_2 · (89.51, 97.68)–(92.65, 100.88) µm</title></rect>
+<rect x="995.61" y="179.4" width="34.51" height="27.2" fill="#1164a3"><title>and3b_2 · (134.13, 100.4)–(138.19, 103.6) µm</title></rect>
+<rect x="557.68" y="179.4" width="38.42" height="27.2" fill="#1164a3"><title>and4b_2 · (82.61, 100.4)–(87.13, 103.6) µm</title></rect>
+<rect x="327" y="156.28" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (55.47, 103.12)–(57.69, 106.32) µm</title></rect>
+<rect x="647.62" y="179.4" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (93.19, 100.4)–(95.41, 103.6) µm</title></rect>
+<rect x="710.17" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (100.55, 105.84)–(102.77, 109.04) µm</title></rect>
+<rect x="796.2" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (110.67, 105.84)–(112.89, 109.04) µm</title></rect>
+<rect x="819.66" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (113.43, 105.84)–(115.65, 109.04) µm</title></rect>
+<rect x="843.12" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (116.19, 105.84)–(118.41, 109.04) µm</title></rect>
+<rect x="890.03" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (121.71, 105.84)–(123.93, 109.04) µm</title></rect>
+<rect x="905.67" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (123.55, 105.84)–(125.77, 109.04) µm</title></rect>
+<rect x="913.5" y="156.28" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (124.47, 103.12)–(126.69, 106.32) µm</title></rect>
+<rect x="921.32" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (125.39, 105.84)–(127.61, 109.04) µm</title></rect>
+<rect x="936.96" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (127.23, 105.84)–(129.45, 109.04) µm</title></rect>
+<rect x="952.59" y="179.4" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (129.07, 100.4)–(131.29, 103.6) µm</title></rect>
+<rect x="952.59" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (129.07, 105.84)–(131.29, 109.04) µm</title></rect>
+<rect x="1015.16" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (136.43, 105.84)–(138.65, 109.04) µm</title></rect>
+<rect x="1019.06" y="202.52" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (136.89, 97.68)–(139.11, 100.88) µm</title></rect>
+<rect x="1030.8" y="225.64" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (138.27, 94.96)–(140.49, 98.16) µm</title></rect>
+<rect x="1030.8" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (138.27, 105.84)–(140.49, 109.04) µm</title></rect>
+<rect x="1046.44" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (140.11, 105.84)–(142.33, 109.04) µm</title></rect>
+<rect x="1062.07" y="179.4" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (141.95, 100.4)–(144.17, 103.6) µm</title></rect>
+<rect x="1062.07" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (141.95, 105.84)–(144.17, 109.04) µm</title></rect>
+<rect x="1085.54" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (144.71, 105.84)–(146.93, 109.04) µm</title></rect>
+<rect x="1101.18" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (146.55, 105.84)–(148.77, 109.04) µm</title></rect>
+<rect x="1116.81" y="133.16" width="18.87" height="27.2" fill="#008570"><title>buf_2 · (148.39, 105.84)–(150.61, 109.04) µm</title></rect>
+<rect x="327" y="133.16" width="38.42" height="27.2" fill="#008570"><title>buf_6 · (55.47, 105.84)–(59.99, 109.04) µm</title></rect>
+<rect x="674.99" y="202.52" width="81.43" height="27.2" fill="#7245ac"><title>clkbuf_16 · (96.41, 97.68)–(105.99, 100.88) µm</title></rect>
+<rect x="804.01" y="202.52" width="81.43" height="27.2" fill="#7245ac"><title>clkbuf_16 · (111.59, 97.68)–(121.17, 100.88) µm</title></rect>
+<rect x="917.41" y="225.64" width="81.43" height="27.2" fill="#7245ac"><title>clkbuf_16 · (124.93, 94.96)–(134.51, 98.16) µm</title></rect>
+<rect x="917.41" y="202.52" width="26.69" height="27.2" fill="#7245ac"><title>clkbuf_4 · (124.93, 97.68)–(128.07, 100.88) µm</title></rect>
+<rect x="115.85" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (30.63, 105.84)–(32.39, 109.04) µm</title></rect>
+<rect x="139.31" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (33.39, 105.84)–(35.15, 109.04) µm</title></rect>
+<rect x="162.77" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (36.15, 105.84)–(37.91, 109.04) µm</title></rect>
+<rect x="186.23" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (38.91, 105.84)–(40.67, 109.04) µm</title></rect>
+<rect x="209.7" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (41.67, 105.84)–(43.43, 109.04) µm</title></rect>
+<rect x="233.16" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (44.43, 105.84)–(46.19, 109.04) µm</title></rect>
+<rect x="256.62" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (47.19, 105.84)–(48.95, 109.04) µm</title></rect>
+<rect x="280.08" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (49.95, 105.84)–(51.71, 109.04) µm</title></rect>
+<rect x="362.19" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (59.61, 105.84)–(61.37, 109.04) µm</title></rect>
+<rect x="373.92" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (60.99, 105.84)–(62.75, 109.04) µm</title></rect>
+<rect x="397.38" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (63.75, 105.84)–(65.51, 109.04) µm</title></rect>
+<rect x="413.02" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (65.59, 105.84)–(67.35, 109.04) µm</title></rect>
+<rect x="444.29" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (69.27, 105.84)–(71.03, 109.04) µm</title></rect>
+<rect x="467.75" y="133.16" width="14.96" height="27.2" fill="#797f90"><title>conb_1 · (72.03, 105.84)–(73.79, 109.04) µm</title></rect>
+<rect x="600.7" y="225.64" width="38.42" height="27.2" fill="#1164a3"><title>mux2_1 · (87.67, 94.96)–(92.19, 98.16) µm</title></rect>
+<rect x="976.06" y="271.88" width="38.42" height="27.2" fill="#1164a3"><title>mux2_1 · (131.83, 89.52)–(136.35, 92.72) µm</title></rect>
+<rect x="600.7" y="133.16" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (87.67, 105.84)–(90.35, 109.04) µm</title></rect>
+<rect x="690.63" y="248.76" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (98.25, 92.24)–(100.93, 95.44) µm</title></rect>
+<rect x="757.09" y="295" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (106.07, 86.8)–(108.75, 90) µm</title></rect>
+<rect x="757.09" y="156.28" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (106.07, 103.12)–(108.75, 106.32) µm</title></rect>
+<rect x="870.49" y="133.16" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (119.41, 105.84)–(122.09, 109.04) µm</title></rect>
+<rect x="897.86" y="295" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (122.63, 86.8)–(125.31, 90) µm</title></rect>
+<rect x="940.87" y="202.52" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (127.69, 97.68)–(130.37, 100.88) µm</title></rect>
+<rect x="976.06" y="156.28" width="22.78" height="27.2" fill="#1164a3"><title>nand2_2 · (131.83, 103.12)–(134.51, 106.32) µm</title></rect>
+<rect x="882.22" y="202.52" width="34.51" height="27.2" fill="#1164a3"><title>nand3_2 · (120.79, 97.68)–(124.85, 100.88) µm</title></rect>
+<rect x="557.68" y="133.16" width="22.78" height="27.2" fill="#1164a3"><title>nor2_2 · (82.61, 105.84)–(85.29, 109.04) µm</title></rect>
+<rect x="823.57" y="156.28" width="22.78" height="27.2" fill="#1164a3"><title>nor2_2 · (113.89, 103.12)–(116.57, 106.32) µm</title></rect>
+<rect x="569.41" y="225.64" width="34.51" height="27.2" fill="#1164a3"><title>o211a_2 · (83.99, 94.96)–(88.05, 98.16) µm</title></rect>
+<rect x="714.09" y="156.28" width="34.51" height="27.2" fill="#1164a3"><title>o211a_2 · (101.01, 103.12)–(105.07, 106.32) µm</title></rect>
+<rect x="866.58" y="179.4" width="34.51" height="27.2" fill="#1164a3"><title>o211a_2 · (118.95, 100.4)–(123.01, 103.6) µm</title></rect>
+<rect x="999.51" y="225.64" width="34.51" height="27.2" fill="#1164a3"><title>o211a_2 · (134.59, 94.96)–(138.65, 98.16) µm</title></rect>
+<rect x="655.43" y="295" width="30.6" height="27.2" fill="#1164a3"><title>o21a_2 · (94.11, 86.8)–(97.71, 90) µm</title></rect>
+<rect x="757.09" y="202.52" width="30.6" height="27.2" fill="#1164a3"><title>o21a_2 · (106.07, 97.68)–(109.67, 100.88) µm</title></rect>
+<rect x="847.03" y="248.76" width="30.6" height="27.2" fill="#1164a3"><title>o21a_2 · (116.65, 92.24)–(120.25, 95.44) µm</title></rect>
+<rect x="874.39" y="248.76" width="30.6" height="27.2" fill="#1164a3"><title>o21a_2 · (119.87, 92.24)–(123.47, 95.44) µm</title></rect>
+<rect x="987.79" y="133.16" width="30.6" height="27.2" fill="#1164a3"><title>o21a_2 · (133.21, 105.84)–(136.81, 109.04) µm</title></rect>
+<rect x="968.24" y="179.4" width="30.6" height="27.2" fill="#1164a3"><title>o21ai_2 · (130.91, 100.4)–(134.51, 103.6) µm</title></rect>
+<rect x="995.61" y="156.28" width="38.42" height="27.2" fill="#1164a3"><title>o221a_2 · (134.13, 103.12)–(138.65, 106.32) µm</title></rect>
+<rect x="729.72" y="271.88" width="34.51" height="27.2" fill="#1164a3"><title>o22a_2 · (102.85, 89.52)–(106.91, 92.72) µm</title></rect>
+<rect x="933.04" y="271.88" width="34.51" height="27.2" fill="#1164a3"><title>o22a_2 · (126.77, 89.52)–(130.83, 92.72) µm</title></rect>
+<rect x="671.08" y="225.64" width="22.78" height="27.2" fill="#1164a3"><title>or2_2 · (95.95, 94.96)–(98.63, 98.16) µm</title></rect>
+<rect x="682.8" y="295" width="22.78" height="27.2" fill="#1164a3"><title>or2_2 · (97.33, 86.8)–(100.01, 90) µm</title></rect>
+<rect x="788.38" y="271.88" width="22.78" height="27.2" fill="#1164a3"><title>or2_2 · (109.75, 89.52)–(112.43, 92.72) µm</title></rect>
+<rect x="843.12" y="271.88" width="22.78" height="27.2" fill="#1164a3"><title>or2_2 · (116.19, 89.52)–(118.87, 92.72) µm</title></rect>
+<rect x="929.13" y="179.4" width="22.78" height="27.2" fill="#1164a3"><title>or2_2 · (126.31, 100.4)–(128.99, 103.6) µm</title></rect>
+<rect x="545.96" y="156.28" width="30.6" height="27.2" fill="#1164a3"><title>or4_2 · (81.23, 103.12)–(84.83, 106.32) µm</title></rect>
+<rect x="604.61" y="156.28" width="30.6" height="27.2" fill="#1164a3"><title>or4_2 · (88.13, 103.12)–(91.73, 106.32) µm</title></rect>
+<rect x="592.88" y="179.4" width="54.06" height="27.2" fill="#1164a3"><title>xnor2_2 · (86.75, 100.4)–(93.11, 103.6) µm</title></rect>
+<rect x="690.63" y="225.64" width="54.06" height="27.2" fill="#1164a3"><title>xnor2_2 · (98.25, 94.96)–(104.61, 98.16) µm</title></rect>
+<rect x="667.16" y="271.88" width="54.06" height="27.2" fill="#1164a3"><title>xor2_2 · (95.49, 89.52)–(101.85, 92.72) µm</title></rect>
+<rect x="866.58" y="271.88" width="54.06" height="27.2" fill="#1164a3"><title>xor2_2 · (118.95, 89.52)–(125.31, 92.72) µm</title></rect>
+<rect x="463.84" y="156.28" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (71.57, 103.12)–(79.77, 106.32) µm</title></rect>
+<rect x="491.22" y="179.4" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (74.79, 100.4)–(82.99, 103.6) µm</title></rect>
+<rect x="561.59" y="271.88" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (83.07, 89.52)–(91.27, 92.72) µm</title></rect>
+<rect x="561.59" y="248.76" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (83.07, 92.24)–(91.27, 95.44) µm</title></rect>
+<rect x="702.36" y="179.4" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (99.63, 100.4)–(107.83, 103.6) µm</title></rect>
+<rect x="847.03" y="156.28" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (116.65, 103.12)–(124.85, 106.32) µm</title></rect>
+<rect x="987.79" y="248.76" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (133.21, 92.24)–(141.41, 95.44) µm</title></rect>
+<rect x="1015.16" y="271.88" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (136.43, 89.52)–(144.63, 92.72) µm</title></rect>
+<rect x="1030.8" y="156.28" width="69.7" height="27.2" fill="#c64322"><title>dfxtp_2 · (138.27, 103.12)–(146.47, 106.32) µm</title></rect>
+</g>
+<g fill="white" font-size="16" text-anchor="middle" font-weight="bold">
+<text x="498.69" y="174.88">D</text>
+<text x="526.07" y="198">D</text>
+<text x="596.44" y="290.48">D</text>
+<text x="596.44" y="267.36">D</text>
+<text x="737.2" y="198">D</text>
+<text x="881.88" y="174.88">D</text>
+<text x="1022.63" y="267.36">D</text>
+<text x="1050.01" y="290.48">D</text>
+<text x="1065.64" y="174.88">D</text>
+</g>
+<path d="M68 454h1105" stroke="#d5e0e9"/>
+<g font-size="20" font-weight="bold">
+<g transform="translate(68 492)"><rect y="-17" width="20" height="20" fill="#c64322"/><text x="31">Register · 9</text></g>
+<g transform="translate(295 492)"><rect y="-17" width="20" height="20" fill="#1164a3"/><text x="31">Logic · 68</text></g>
+<g transform="translate(493 492)"><rect y="-17" width="20" height="20" fill="#008570"/><text x="31">Data buffer · 24</text></g>
+<g transform="translate(744 492)"><rect y="-17" width="20" height="20" fill="#7245ac"/><text x="31">Clock buffer · 4</text></g>
+<g transform="translate(995 492)"><rect y="-17" width="20" height="20" fill="#797f90"/><text x="31">Tie cell · 14</text></g>
+</g></g>
+</svg>

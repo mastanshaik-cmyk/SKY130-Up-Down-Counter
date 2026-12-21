@@ -1,0 +1,15 @@
+0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0
+0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+18100.00ns INFO     cocotb.tb                          TRACE edge=1 op=reset COUNT=0 ZERO=1 WRAP=0
+19100.00ns INFO     cocotb.tb                          TRACE edge=2 op=load COUNT=254 ZERO=0 WRAP=0
+20100.00ns INFO     cocotb.tb                          TRACE edge=3 op=up COUNT=255 ZERO=0 WRAP=0
+21100.00ns INFO     cocotb.tb                          TRACE edge=4 op=up COUNT=0 ZERO=1 WRAP=1
+22100.00ns INFO     cocotb.tb                          TRACE edge=5 op=hold COUNT=0 ZERO=1 WRAP=0
+23100.00ns INFO     cocotb.tb                          TRACE edge=6 op=down COUNT=255 ZERO=0 WRAP=1
+24100.00ns INFO     cocotb.tb                          TRACE edge=7 op=down COUNT=254 ZERO=0 WRAP=0
+** test.synchronous_reset           PASS        5700.00           0.01     436101.19  **
+** test.control_priority            PASS        8700.00           0.00   13990782.17  **
+** test.wrap_and_zero               PASS       12700.00           0.00    7305925.57  **
+** test.every_count_and_direction   PASS     1026700.00           0.07   14721726.81  **
+** test.mixed_sequence              PASS      258700.00           0.02   13907781.14  **
+** TESTS=5 PASS=5 FAIL=0 SKIP=0              1312500.00           0.10   12501489.98  **

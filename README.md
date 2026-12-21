@@ -54,7 +54,21 @@ See [the test guide](test/README.md) to inspect a waveform or run the gate-level
 
 [![Rendered GDS from the most recent Pages deployment](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/gds_render.png)](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/)
 
-[Open the 3D viewer](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/) · [Download the GDS](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/tinytapeout.gds) · [Read the first build results](docs/results.md)
+[Open the 3D viewer](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/) · [Download the GDS](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/tinytapeout.gds) · [Timing and area report](docs/results.md)
+
+### Verified build
+
+[Revision 03df58f](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/tree/03df58f91a7e0876bd6435388c2016bf1691ab33) passed **5/5 RTL tests and 5/5 gate-level tests**. The final maximum-slew count fell from 11 to 0 with the clock target held at 20 ns. Across nine corners, the smallest setup slack was +11.7707 ns and the smallest hold slack was +0.1176 ns.
+
+| Synthesis | Routed design | Final checks |
+| --- | --- | --- |
+| 92 mapped cells, 9 flip-flops | 8.155% core utilisation, 2,430 µm routed wire | Zero routing DRC, Magic DRC, LVS and antenna errors |
+
+[Pin samples from both simulations](docs/evidence/pin-trace.csv) · [Before and after timing](docs/results.md#how-the-slew-warning-was-resolved) · [KLayout output](docs/evidence/layout-report.txt)
+
+![Cell positions from the verified GDS](docs/evidence/placement.svg)
+
+The [KLayout inspection](docs/results.md#inspecting-a-nand-gate-with-klayout) locates one NAND cell and identifies its gate fingers using diffusion, polysilicon and n-well layers.
 
 ## Find the build results
 
@@ -66,7 +80,7 @@ Open [Actions](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/action
 | [docs](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml) | Tiny Tapeout metadata checks and generated datasheet |
 | [gds](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml) | LibreLane layout, precheck, gate-level simulation and viewer deployment |
 
-The [layout viewer](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/) becomes available after GitHub Pages deployment. Use the **gds** job summary and artifacts for the physical design reports.
+The [layout viewer](https://mastanshaik-cmyk.github.io/SKY130-Up-Down-Counter/) shows the latest GitHub Pages deployment. Use the **gds** job summary and artifacts for the physical design reports.
 
 ## Project details
 
